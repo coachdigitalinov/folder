@@ -1,0 +1,199 @@
+/* ==========================================================
+   My First Website - styles
+   Tip: change the colours below to restyle the whole page.
+   ========================================================== */
+
+/* ---------- Colours and spacing (edit these first) ---------- */
+:root {
+  /* Colours */
+  --bg: #f4f8fd;            /* page background (very light blue) */
+  --card: #ffffff;          /* card background (white) */
+  --text: #0f2342;          /* heading text (dark navy) */
+  --muted: #475670;         /* paragraph text (blue-grey) */
+  --accent: #1d5fd1;        /* main blue */
+  --accent-dark: #1648a8;   /* darker blue for gradients */
+  --border: #dbe6f5;        /* soft blue border */
+
+  /* Spacing sizes - used everywhere so gaps match */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+}
+
+/* ---------- Reset: remove default browser spacing ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Page ---------- */
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, #dce9fb 0%, transparent 45%),
+    radial-gradient(circle at 85% 90%, #e3edfb 0%, transparent 45%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;              /* centre the cards on the page */
+  flex-direction: column;     /* stack the cards top to bottom */
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);       /* space between the cards */
+  padding: var(--space-md) var(--space-sm);
+  line-height: 1.6;
+}
+
+/* ---------- Cards (main card and counter card share this look) ---------- */
+main,
+.counter {
+  background: var(--card);
+  max-width: 580px;
+  width: 100%;
+  padding: var(--space-xl) var(--space-xl);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 2px rgba(15, 35, 66, 0.04),
+    0 16px 48px rgba(29, 95, 209, 0.10);
+  text-align: center;
+}
+
+/* ---------- Heading ---------- */
+h1 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: var(--space-md);
+}
+
+/* Short blue line under the heading (drawn by CSS, no extra text) */
+h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: var(--space-md) auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #5b9bf0);
+}
+
+/* ---------- Paragraph ---------- */
+p {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 40ch;            /* keeps lines a comfortable length */
+  margin: 0 auto var(--space-lg);
+}
+
+/* ---------- Button ---------- */
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+  border: none;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: 999px;       /* pill shape */
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 14px rgba(29, 95, 209, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* Hover: lift up with a soft blue glow */
+button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 24px rgba(29, 95, 209, 0.32),
+    0 0 0 6px rgba(29, 95, 209, 0.10);
+}
+
+/* Click: press down slightly */
+button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 8px rgba(29, 95, 209, 0.28);
+}
+
+/* Keyboard focus: clear outline for accessibility */
+button:focus-visible {
+  outline: 3px solid rgba(29, 95, 209, 0.5);
+  outline-offset: 3px;
+}
+
+/* ---------- Counter section ---------- */
+.counter {
+  padding: var(--space-lg) var(--space-xl);
+}
+
+/* "Counter" title */
+.counter h2 {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-xs);
+}
+
+/* The big number */
+.counter-number {
+  display: block;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  font-size: clamp(3.5rem, 12vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;  /* digits keep the same width */
+  margin-bottom: var(--space-md);
+}
+
+/* Place the two buttons side by side */
+.counter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;            /* wrap onto two lines if space is tight */
+  gap: var(--space-sm);
+}
+
+/* "Reset" button: white with a blue outline (secondary action) */
+.btn-secondary {
+  color: var(--accent);
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.btn-secondary:hover {
+  background: #eef4fd;
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    0 6px 18px rgba(29, 95, 209, 0.16);
+}
+
+.btn-secondary:active {
+  box-shadow: inset 0 0 0 2px var(--accent-dark);
+}
+
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 480px) {
+  main,
+  .counter {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
